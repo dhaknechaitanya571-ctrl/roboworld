@@ -1,75 +1,654 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ROBO WORLD PRO</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ROBO WORLD - Learn Arduino, Robotics, Electronics, Sensors and Programming.">
+<title>ROBO WORLD | Robotics Encyclopedia</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.language-box {
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  padding:15px 5%;
+  gap:10px;
+}
+.language-box select {
+  padding:10px;
+  border-radius:8px;
+  background:#101d35;
+  color:white;
+  border:1px solid #00bcd4;
+}
+.learning-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  margin-top:25px;
+}
+.learning-card {
+  background:#101d35;
+  color:white;
+  border:1px solid #00bcd4;
+  border-radius:14px;
+  padding:25px;
+  cursor:pointer;
+  transition:.3s;
+}
+.learning-card:hover {
+  transform:translateY(-5px);
+  border-color:#00ffff;
+}
+.learning-card h3 {margin:12px 0;}
+.learning-card button {
+  background:#00bcd4;
+  color:#00111f;
+  padding:10px 16px;
+  border:0;
+  border-radius:7px;
+  cursor:pointer;
+  margin-top:12px;
+}
+#learningDetails {margin-top:25px;}
+.lesson-box {
+  background:#101d35;
+  color:white;
+  padding:25px;
+  border-radius:14px;
+  border:1px solid #00bcd4;
+}
+.lesson-box h2 {color:#00d9ff;}
+.lesson-topic {
+  padding:18px;
+  margin:14px 0;
+  background:#172944;
+  border-radius:8px;
+  border-left:3px solid #00bcd4;
+}
+.lesson-topic h3 {color:#00d9ff;}
+.lesson-topic p {
+  line-height:1.9;
+  font-size:16px;
+}
+.lesson-back {
+  margin:10px 5px 15px 0;
+  padding:10px 15px;
+  cursor:pointer;
+  border:0;
+  border-radius:7px;
+  background:#00bcd4;
+  color:#00111f;
+}
+.lesson-description {
+  line-height:1.9;
+  font-size:16px;
+}
+</style>
 </head>
+
 <body>
-<header class="top">
-  <a class="brand" href="#">🤖 ROBO WORLD <span>PRO</span></a>
-  <nav>
-    <a href="#components" data-i18n="components">Components</a>
-    <a href="#sensors" data-i18n="sensors">Sensors</a>
-    <a href="#projects" data-i18n="projects">Projects</a>
-    <a href="#learn" data-i18n="learn">Learn</a>
+
+<header class="topbar">
+  <a class="logo" href="#home">ROBO<span>WORLD</span></a>
+  <button class="menu-toggle" id="menuToggle">☰</button>
+  <nav id="navigation">
+    <a href="#home">Home</a>
+    <a href="#components">Components</a>
+    <a href="#sensors">Sensors</a>
+    <a href="#boards">Boards</a>
+    <a href="#projects">Projects</a>
+    <a href="#learn">Learn</a>
   </nav>
-  <select id="languageSelect" aria-label="Language">
-    <option value="mr">मराठी</option>
-    <option value="hi">हिन्दी</option>
-    <option value="en">English</option>
-  </select>
 </header>
 
+<div class="language-box">
+  <label for="siteLanguage">Language:</label>
+  <select id="siteLanguage" onchange="changeSiteLanguage(this.value)">
+    <option value="en">English</option>
+    <option value="mr">मराठी</option>
+    <option value="hi">हिन्दी</option>
+  </select>
+</div>
+
 <main>
-  <section class="hero">
-    <p class="eyebrow">ELECTRONICS • ROBOTICS • CODING</p>
-    <h1 data-i18n="heroTitle">BUILD. CODE. INNOVATE.</h1>
-    <p data-i18n="heroText">Learn electronics, understand mechanisms and build real projects step by step.</p>
-    <a class="cta" href="#components" data-i18n="explore">Explore Library</a>
-    <div class="stats">
-      <div><b>200+</b><span data-i18n="statComponents">Components target</span></div>
-      <div><b>200+</b><span data-i18n="statSensors">Sensors target</span></div>
-      <div><b>200+</b><span data-i18n="statProjects">Projects target</span></div>
-    </div>
-  </section>
 
-  <section class="section" id="components">
-    <div class="section-head"><div><p class="eyebrow" data-i18n="library">LIBRARY</p><h2 data-i18n="components">Components</h2></div>
-      <input id="componentSearch" type="search" placeholder="Search components...">
-    </div>
-    <div id="componentGrid" class="grid"></div>
-  </section>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="eyebrow">THE WORLD OF ROBOTICS</p>
+    <h1>BUILD. CODE.<br><span>INNOVATE.</span></h1>
+    <p>Explore electronics, robotics, programming, components,
+    sensors and hundreds of practical projects.</p>
+    <a class="primary-btn" href="#projects">Explore Projects →</a>
+  </div>
+  <div class="hero-art">🤖</div>
+</section>
 
-  <section class="section" id="sensors">
-    <div class="section-head"><div><p class="eyebrow" data-i18n="detect">DETECT & MEASURE</p><h2 data-i18n="sensors">Sensors</h2></div>
-      <input id="sensorSearch" type="search" placeholder="Search sensors...">
-    </div>
-    <div id="sensorGrid" class="grid"></div>
-  </section>
+<section class="stats">
+  <div><strong>200+</strong><span>Components</span></div>
+  <div><strong>200+</strong><span>Sensors</span></div>
+  <div><strong>300+</strong><span>Projects</span></div>
+  <div><strong>30+</strong><span>Learning Topics</span></div>
+</section>
 
-  <section class="section" id="projects">
-    <div class="section-head"><div><p class="eyebrow" data-i18n="handsOn">HANDS-ON</p><h2 data-i18n="projects">Projects</h2></div>
-      <input id="projectSearch" type="search" placeholder="Search projects...">
-    </div>
-    <div id="projectGrid" class="grid"></div>
-  </section>
+<section class="section" id="components">
+  <p class="eyebrow">ELECTRONICS LIBRARY</p>
+  <h2>Components Explorer</h2>
+  <p>Understand electronic components, their working mechanisms,
+  pins, specifications and applications.</p>
+  <input id="componentSearch" type="search"
+  placeholder="Search components...">
+  <div id="componentList" class="card-grid"></div>
+</section>
 
-  <section class="section learn" id="learn">
-    <p class="eyebrow" data-i18n="learn">Learn</p>
-    <h2 data-i18n="learnTitle">Learn safely, build confidently.</h2>
-    <p data-i18n="safety">Use low-voltage DC projects. Check battery polarity and wiring with a knowledgeable adult. Never connect student projects directly to household mains.</p>
-  </section>
+<section class="section alternate" id="sensors">
+  <p class="eyebrow">SENSING TECHNOLOGY</p>
+  <h2>Sensor Library</h2>
+  <p>Discover how sensors detect distance, temperature,
+  movement, light and the environment.</p>
+  <input id="sensorSearch" type="search"
+  placeholder="Search sensors...">
+  <div id="sensorList" class="card-grid"></div>
+</section>
+
+<section class="section" id="boards">
+  <p class="eyebrow">DEVELOPMENT PLATFORMS</p>
+  <h2>Explore Boards</h2>
+  <div id="boardList" class="card-grid"></div>
+</section>
+
+<section class="section alternate" id="projects">
+  <p class="eyebrow">PRACTICAL LEARNING</p>
+  <h2>Robotics Projects</h2>
+  <p>Learn the parts, wiring, mechanism, complete code
+  and testing procedure for each project.</p>
+  <input id="projectSearch" type="search"
+  placeholder="Search projects...">
+  <div id="projectList" class="card-grid"></div>
+</section>
+
+<section class="section" id="learn">
+  <p class="eyebrow">START LEARNING</p>
+  <h2>Learn Robotics Step by Step</h2>
+  <p>Choose a subject to start learning robotics.</p>
+
+  <div class="learning-grid">
+
+    <article class="learning-card" onclick="openLearning('electronics')">
+      <div>⚡</div>
+      <h3>Electronics</h3>
+      <p>Voltage, current, resistance and circuits.</p>
+      <button>Start Learning →</button>
+    </article>
+
+    <article class="learning-card" onclick="openLearning('programming')">
+      <div>💻</div>
+      <h3>Programming</h3>
+      <p>Arduino C++, Python and embedded coding.</p>
+      <button>Start Learning →</button>
+    </article>
+
+    <article class="learning-card" onclick="openLearning('mechanisms')">
+      <div>🔧</div>
+      <h3>Mechanisms</h3>
+      <p>Motors, gears, actuators and robotics.</p>
+      <button>Start Learning →</button>
+    </article>
+
+    <article class="learning-card" onclick="openLearning('communication')">
+      <div>📡</div>
+      <h3>Communication</h3>
+      <p>Bluetooth, Wi-Fi, GPS and IoT.</p>
+      <button>Start Learning →</button>
+    </article>
+
+  </div>
+
+  <div id="learningDetails"></div>
+</section>
+
 </main>
 
-<div id="detailModal" class="modal" aria-hidden="true">
-  <div class="modal-card">
-    <button id="closeModal" class="close" aria-label="Close">×</button>
-    <div id="detailContent"></div>
+<div id="detailsModal" class="modal" aria-hidden="true">
+  <div class="modal-content">
+    <button id="closeModal" class="close-btn">✕</button>
+    <div id="modalDetails"></div>
   </div>
 </div>
-<footer>© 2026 ROBO WORLD PRO <span data-i18n="footer">Learning platform for makers</span></footer>
+
+<footer>
+  <h2>ROBO WORLD</h2>
+  <p>Learn Electronics. Build Robots. Create the Future.</p>
+  <p>Educational content for curious minds.</p>
+</footer>
+
 <script src="script.js"></script>
+
+<script>
+const learningData = {
+
+electronics: {
+ title: {
+  en:"⚡ Electronics",
+  mr:"⚡ इलेक्ट्रॉनिक्स",
+  hi:"⚡ इलेक्ट्रॉनिक्स"
+ },
+ description: {
+  en:"Electronics is the study of electrical circuits and components. It helps us understand how electronic devices receive, control and use electrical energy. Learning electronics is an important first step in robotics.",
+  mr:"इलेक्ट्रॉनिक्स म्हणजे विद्युत सर्किट आणि इलेक्ट्रॉनिक घटकांचा अभ्यास. इलेक्ट्रॉनिक उपकरणे विद्युत ऊर्जा कशी घेतात, नियंत्रित करतात आणि वापरतात हे यात शिकता येते. Robotics शिकण्यासाठी इलेक्ट्रॉनिक्स हा एक महत्त्वाचा पाया आहे.",
+  hi:"इलेक्ट्रॉनिक्स विद्युत सर्किट और इलेक्ट्रॉनिक कंपोनेंट का अध्ययन है। इसमें हम सीखते हैं कि इलेक्ट्रॉनिक उपकरण विद्युत ऊर्जा कैसे प्राप्त करते हैं, नियंत्रित करते हैं और उपयोग करते हैं। Robotics सीखने के लिए इलेक्ट्रॉनिक्स एक महत्वपूर्ण आधार है।"
+ },
+ topics:[
+  {
+   name:["Voltage","विद्युत दाब","वोल्टेज"],
+   info:[
+    "Voltage is the electrical potential difference between two points in a circuit. It provides the electrical push that helps current flow through a connected circuit. Voltage is measured in volts (V). Arduino UNO commonly operates with 5V logic, while ESP32 GPIO uses 3.3V logic.",
+    "Voltage म्हणजे सर्किटमधील दोन बिंदूंमधील विद्युत विभवांतर. विद्युत प्रवाह वाहण्यासाठी आवश्यक असलेला विद्युत दाब Voltage मुळे मिळतो. Voltage चे मोजमाप Volt (V) मध्ये केले जाते. Arduino UNO मध्ये सामान्यतः 5V Logic असते, तर ESP32 GPIO मध्ये 3.3V Logic वापरली जाते.",
+    "Voltage किसी सर्किट के दो बिंदुओं के बीच विद्युत विभव का अंतर होता है। यह विद्युत धारा को सर्किट में बहने के लिए आवश्यक दबाव प्रदान करता है। Voltage को Volt (V) में मापा जाता है। Arduino UNO में सामान्यतः 5V Logic और ESP32 GPIO में 3.3V Logic होती है।"
+   ]
+  },
+  {
+   name:["Current","विद्युत प्रवाह","विद्युत धारा"],
+   info:[
+    "Current is the flow of electric charge through a conductor or circuit. It is measured in amperes (A). Electronic components need suitable current to operate correctly. Too much current can damage components, so resistors and suitable power supplies are important in circuit design.",
+    "Current म्हणजे वायर किंवा सर्किटमधून वाहणारा विद्युत प्रवाह. त्याचे मोजमाप Ampere (A) मध्ये केले जाते. इलेक्ट्रॉनिक घटक योग्य प्रकारे काम करण्यासाठी योग्य Current आवश्यक असतो. जास्त Current मुळे घटक खराब होऊ शकतात, म्हणून योग्य Resistor आणि Power Supply वापरणे महत्त्वाचे आहे.",
+    "Current किसी तार या सर्किट में बहने वाला विद्युत आवेश है। इसे Ampere (A) में मापा जाता है। इलेक्ट्रॉनिक कंपोनेंट को सही तरीके से काम करने के लिए उचित Current चाहिए। बहुत अधिक Current कंपोनेंट को नुकसान पहुँचा सकता है, इसलिए सही Resistor और Power Supply का उपयोग जरूरी है।"
+   ]
+  },
+  {
+   name:["Resistance","प्रतिरोध","प्रतिरोध"],
+   info:[
+    "Resistance is the property of a material or component that opposes the flow of electric current. It is measured in ohms (Ω). Resistors are used to limit current, divide voltage and protect sensitive components such as LEDs. Resistance is an important concept in designing safe electronic circuits.",
+    "Resistance म्हणजे विद्युत प्रवाहाला होणारा विरोध. त्याचे मोजमाप Ohm (Ω) मध्ये केले जाते. Resistor चा उपयोग Current मर्यादित करण्यासाठी, Voltage विभागण्यासाठी आणि LED सारख्या संवेदनशील घटकांचे संरक्षण करण्यासाठी केला जातो. सुरक्षित सर्किट तयार करण्यासाठी Resistance समजणे आवश्यक आहे.",
+    "Resistance किसी पदार्थ या कंपोनेंट का वह गुण है जो विद्युत धारा के प्रवाह का विरोध करता है। इसे Ohm (Ω) में मापा जाता है। Resistor का उपयोग Current सीमित करने, Voltage बाँटने और LED जैसे संवेदनशील कंपोनेंट की सुरक्षा करने के लिए किया जाता है। सुरक्षित सर्किट बनाने के लिए Resistance समझना जरूरी है।"
+   ]
+  },
+  {
+   name:["Ohm's Law","ओहमचा नियम","ओम का नियम"],
+   info:[
+    "Ohm's Law describes the relationship between voltage, current and resistance in an electrical circuit. It is commonly written as V = I × R. This relationship helps us calculate an unknown electrical value when the other two values are known. It is widely used when selecting resistors and checking simple circuits.",
+    "Ohm's Law हा Voltage, Current आणि Resistance यांच्यातील संबंध सांगणारा नियम आहे. त्याचे सूत्र V = I × R असे आहे. यातील दोन मूल्ये माहीत असल्यास तिसरे मूल्य काढता येते. Resistor निवडताना आणि साधे सर्किट तपासताना हा नियम उपयोगी पडतो.",
+    "Ohm's Law Voltage, Current और Resistance के बीच संबंध बताता है। इसका सूत्र V = I × R है। यदि इनमें से दो मान पता हों तो तीसरा मान निकाला जा सकता है। Resistor चुनने और सरल सर्किट जाँचने में यह नियम उपयोगी है।"
+   ]
+  },
+  {
+   name:["Resistors","रेझिस्टर्स","रेजिस्टर"],
+   info:[
+    "A resistor is a passive electronic component that provides resistance in a circuit. It is commonly used to limit current, divide voltage and set signal levels. Resistors are available in different resistance values and power ratings. Their colour bands or printed markings help identify their value.",
+    "Resistor हा सर्किटमध्ये Resistance देणारा Passive Electronic Component आहे. Current मर्यादित करणे, Voltage विभागणे आणि Signal Level ठरवणे यासाठी त्याचा वापर होतो. वेगवेगळ्या Resistance Value आणि Power Rating चे Resistors उपलब्ध असतात. त्यांच्या Colour Bands किंवा Markings वरून त्यांची किंमत ओळखता येते.",
+    "Resistor एक Passive Electronic Component है जो सर्किट में Resistance प्रदान करता है। इसका उपयोग Current सीमित करने, Voltage बाँटने और Signal Level निर्धारित करने के लिए किया जाता है। अलग-अलग Resistance Value और Power Rating के Resistors उपलब्ध होते हैं। Colour Bands या Markings से उनकी Value पहचानी जा सकती है।"
+   ]
+  },
+  {
+   name:["Capacitors","कॅपॅसिटर्स","कैपेसिटर"],
+   info:[
+    "A capacitor is an electronic component that stores electrical energy in an electric field and releases it when required. Capacitors are used for filtering, smoothing voltage changes and timing circuits. They are available in different capacitance values, commonly measured in farads or microfarads. Polarity must be observed for polarized capacitors.",
+    "Capacitor हा विद्युत ऊर्जा साठवणारा इलेक्ट्रॉनिक घटक आहे. तो Filtering, Voltage मधील बदल कमी करणे आणि Timing Circuits मध्ये वापरला जातो. Capacitor ची Capacitance Farad किंवा Microfarad मध्ये मोजली जाते. Polarized Capacitor जोडताना त्याची Positive आणि Negative बाजू योग्य जोडणे आवश्यक आहे.",
+    "Capacitor एक इलेक्ट्रॉनिक कंपोनेंट है जो विद्युत ऊर्जा को Electric Field में संग्रहित करता है और जरूरत पड़ने पर छोड़ता है। इसका उपयोग Filtering, Voltage में बदलाव कम करने और Timing Circuits में होता है। इसकी Capacitance Farad या Microfarad में मापी जाती है। Polarized Capacitor में Positive और Negative दिशा का ध्यान रखना चाहिए।"
+   ]
+  },
+  {
+   name:["Diodes","डायोड","डायोड"],
+   info:[
+    "A diode is a semiconductor component that mainly allows current to flow in one direction. It has two terminals called anode and cathode. Diodes are used for rectification, reverse-polarity protection and signal circuits. The stripe on many common diodes identifies the cathode side.",
+    "Diode हा Semiconductor घटक आहे जो मुख्यतः एका दिशेने विद्युत प्रवाह जाऊ देतो. त्याचे Anode आणि Cathode असे दोन Terminals असतात. Rectification, Reverse Polarity Protection आणि Signal Circuits मध्ये Diode वापरला जातो. अनेक सामान्य Diodes वरील पट्टी Cathode बाजू दाखवते.",
+    "Diode एक Semiconductor कंपोनेंट है जो मुख्य रूप से विद्युत धारा को एक दिशा में जाने देता है। इसके दो टर्मिनल Anode और Cathode कहलाते हैं। Diode का उपयोग Rectification, Reverse Polarity Protection और Signal Circuits में किया जाता है। कई सामान्य Diodes पर बनी पट्टी Cathode की ओर बताती है।"
+   ]
+  },
+  {
+   name:["LED","एलईडी","एलईडी"],
+   info:[
+    "LED stands for Light Emitting Diode. It produces light when current flows through it in the correct direction. LEDs are used as indicators, displays and lighting elements in electronic projects. A suitable current-limiting resistor is normally required when connecting an LED to a voltage source or microcontroller output.",
+    "LED चे पूर्ण नाव Light Emitting Diode आहे. योग्य दिशेने विद्युत प्रवाह दिल्यास LED प्रकाश निर्माण करते. Electronic Projects मध्ये Indicator, Display आणि Lighting साठी LED वापरतात. LED ला Voltage Source किंवा Microcontroller Output शी जोडताना सामान्यतः योग्य Current-Limiting Resistor आवश्यक असतो.",
+    "LED का पूरा नाम Light Emitting Diode है। सही दिशा में Current बहने पर यह प्रकाश उत्पन्न करती है। Electronic Projects में LED का उपयोग Indicator, Display और Lighting के लिए किया जाता है। LED को Voltage Source या Microcontroller Output से जोड़ते समय सामान्यतः उचित Current-Limiting Resistor की जरूरत होती है।"
+   ]
+  },
+  {
+   name:["Transistors","ट्रान्झिस्टर्स","ट्रांजिस्टर"],
+   info:[
+    "A transistor is a semiconductor device that can work as an electronic switch or amplifier. In robotics projects, a suitable transistor circuit can control a load using a low-power control signal. Different transistor types have different pin arrangements and electrical limits, so the component datasheet should be checked before designing a circuit.",
+    "Transistor हा Semiconductor घटक आहे जो Electronic Switch किंवा Amplifier म्हणून काम करू शकतो. Robotics Projects मध्ये कमी पॉवरच्या Control Signal वापरून योग्य Transistor Circuit द्वारे Load नियंत्रित करता येतो. वेगवेगळ्या Transistor चे Pin Arrangement आणि Electrical Limits वेगवेगळे असतात, त्यामुळे Circuit तयार करण्यापूर्वी Datasheet तपासणे आवश्यक आहे.",
+    "Transistor एक Semiconductor Device है जो Electronic Switch या Amplifier की तरह काम कर सकता है। Robotics Projects में कम Power वाले Control Signal से उपयुक्त Transistor Circuit द्वारा Load नियंत्रित किया जा सकता है। अलग-अलग Transistor के Pin Arrangement और Electrical Limits अलग होते हैं, इसलिए Circuit बनाने से पहले Datasheet देखना चाहिए।"
+   ]
+  },
+  {
+   name:["Breadboard","ब्रेडबोर्ड","ब्रेडबोर्ड"],
+   info:[
+    "A breadboard is a reusable board used to build temporary electronic circuits without soldering. Its internal metal strips connect selected holes together. It is useful for testing LEDs, resistors, sensors and simple microcontroller circuits. Understanding the breadboard connection pattern helps prevent wiring mistakes during prototyping.",
+    "Breadboard हा Soldering न करता तात्पुरती Electronic Circuits तयार करण्यासाठी वापरला जाणारा बोर्ड आहे. त्याच्या आतील Metal Strips काही Holes एकमेकांना जोडतात. LED, Resistor, Sensor आणि Microcontroller Circuits तपासण्यासाठी तो उपयोगी आहे. Breadboard वरील Connections समजल्यामुळे Wiring मधील चुका कमी होतात.",
+    "Breadboard एक ऐसा बोर्ड है जिस पर बिना Soldering किए अस्थायी Electronic Circuits बनाए जा सकते हैं। इसके अंदर Metal Strips कुछ Holes को आपस में जोड़ती हैं। LED, Resistor, Sensor और Microcontroller Circuits की Testing के लिए यह उपयोगी है। Breadboard के Connections समझने से Wiring की गलतियाँ कम होती हैं।"
+   ]
+  }
+ ]
+},
+
+programming: {
+ title:{
+  en:"💻 Programming",
+  mr:"💻 प्रोग्रामिंग",
+  hi:"💻 प्रोग्रामिंग"
+ },
+ description:{
+  en:"Learn programming from beginner to advanced level. Understand how to write code, control electronic components, read sensors and build intelligent robots using Arduino and ESP32.",
+  mr:"प्रोग्रामिंग अगदी सुरुवातीपासून प्रगत स्तरापर्यंत शिका. Arduino आणि ESP32 वापरून कोड कसा लिहायचा, इलेक्ट्रॉनिक घटक कसे नियंत्रित करायचे, सेन्सरमधून माहिती कशी मिळवायची आणि स्मार्ट रोबोट कसे तयार करायचे हे समजून घ्या.",
+  hi:"प्रोग्रामिंग को शुरुआती स्तर से एडवांस स्तर तक सीखें। Arduino और ESP32 की मदद से कोड लिखना, इलेक्ट्रॉनिक कंपोनेंट नियंत्रित करना, सेंसर से जानकारी प्राप्त करना और स्मार्ट रोबोट बनाना सीखें।"
+ },
+ topics:[
+  {
+   name:["Arduino IDE","Arduino IDE","Arduino IDE"],
+   info:[
+    "Arduino IDE is software used to write, edit, compile and upload programs to Arduino boards. It provides a code editor, library manager, board selection and Serial Monitor. Beginners can use it to create their first LED blinking program and gradually develop advanced robotics projects. Before uploading a program, select the correct board and COM port.",
+    "Arduino IDE हे Arduino बोर्डसाठी प्रोग्राम लिहिण्यासाठी, बदलण्यासाठी, Compile करण्यासाठी आणि Upload करण्यासाठी वापरले जाणारे सॉफ्टवेअर आहे. यामध्ये Code Editor, Library Manager, Board Selection आणि Serial Monitor यांसारखी साधने असतात. सुरुवातीला LED Blink प्रोग्राम तयार करून शिकायला सुरुवात करता येते. त्यानंतर Sensor, Motor आणि Robotics चे प्रोजेक्ट तयार करता येतात. कोड Upload करण्यापूर्वी योग्य Board आणि COM Port निवडणे महत्त्वाचे आहे.",
+    "Arduino IDE एक ऐसा सॉफ्टवेयर है जिसका उपयोग Arduino बोर्ड के लिए प्रोग्राम लिखने, एडिट करने, Compile करने और Upload करने के लिए किया जाता है। इसमें Code Editor, Library Manager, Board Selection और Serial Monitor जैसे टूल होते हैं। शुरुआत में LED Blink प्रोग्राम बनाकर सीखना शुरू कर सकते हैं। इसके बाद Sensor, Motor और Robotics Projects बनाए जा सकते हैं। प्रोग्राम Upload करने से पहले सही Board और COM Port चुनना जरूरी है।"
+   ]
+  },
+  {
+   name:["C++ Basics","C++ ची मूलतत्त्वे","C++ की मूल बातें"],
+   info:[
+    "C++ is a programming language widely used in Arduino and embedded systems. It allows you to give instructions to a microcontroller. A basic Arduino program contains setup() and loop() functions. The setup() function runs once when the board starts, while loop() repeats continuously. Learning statements, operators, data types and syntax helps you create more advanced programs.",
+    "C++ ही Arduino आणि Embedded Systems मध्ये वापरली जाणारी महत्त्वाची Programming Language आहे. या भाषेच्या मदतीने आपण Microcontroller ला सूचना देऊ शकतो. Arduino प्रोग्राममध्ये setup() आणि loop() ही दोन मुख्य Functions असतात. setup() बोर्ड सुरू झाल्यावर एकदाच चालते, तर loop() सतत पुन्हा पुन्हा चालते. Statements, Operators, Data Types आणि Syntax समजल्यावर मोठे Robotics Programs तयार करणे सोपे होते.",
+    "C++ Arduino और Embedded Systems में उपयोग होने वाली एक महत्वपूर्ण Programming Language है। इसकी मदद से Microcontroller को निर्देश दिए जाते हैं। Arduino प्रोग्राम में setup() और loop() दो मुख्य Functions होते हैं। setup() बोर्ड शुरू होने पर एक बार चलता है, जबकि loop() लगातार चलता रहता है। Statements, Operators, Data Types और Syntax सीखने से बड़े Robotics Programs बनाना आसान होता है।"
+   ]
+  },
+  {
+   name:["Variables","व्हेरिएबल्स","वेरिएबल्स"],
+   info:[
+    "Variables are named storage locations used to hold information while a program runs. For example, int stores whole numbers, float stores decimal values and char stores a character. In a robot, variables can store sensor distance, motor speed, temperature and operating modes. Choosing suitable data types helps make programs easier to understand and manage.",
+    "Variables म्हणजे प्रोग्राम चालू असताना माहिती साठवण्यासाठी वापरल्या जाणाऱ्या नाव दिलेल्या जागा आहेत. उदाहरणार्थ, int मध्ये पूर्णांक, float मध्ये दशांश संख्या आणि char मध्ये अक्षर साठवता येते. रोबोटमध्ये सेन्सरचे अंतर, मोटरचा वेग, तापमान आणि काम करण्याची स्थिती साठवण्यासाठी Variables वापरले जातात. योग्य Data Type निवडल्यामुळे कोड समजणे आणि व्यवस्थापित करणे सोपे होते.",
+    "Variables प्रोग्राम चलते समय जानकारी रखने के लिए उपयोग किए जाने वाले नाम वाले Storage Locations होते हैं। उदाहरण के लिए, int में पूर्ण संख्या, float में दशमलव संख्या और char में अक्षर रखा जा सकता है। रोबोट में सेंसर की दूरी, मोटर की गति, तापमान और काम करने की स्थिति को Variables में रखा जा सकता है। सही Data Type चुनने से प्रोग्राम समझना आसान होता है।"
+   ]
+  },
+  {
+   name:["If Else Conditions","If Else Conditions","If Else Conditions"],
+   info:[
+    "If-else statements allow a program to make decisions based on conditions. If a condition is true, one block of code runs; otherwise, the else block can run. For example, an obstacle-avoiding robot can check whether an object is closer than a selected safe distance. It can then decide whether to stop, turn or continue moving. Conditions are essential for intelligent robot behaviour.",
+    "If-else Statements मुळे प्रोग्रामला दिलेल्या अटीनुसार निर्णय घेता येतात. एखादी अट खरी असल्यास एक कोड चालतो आणि अट खोटी असल्यास else मधील कोड चालतो. उदाहरणार्थ, Obstacle Avoiding Robot समोर एखादी वस्तू सुरक्षित अंतरापेक्षा जवळ आहे का हे तपासू शकतो. त्यानुसार रोबोट थांबू शकतो, वळू शकतो किंवा पुढे जाऊ शकतो. स्मार्ट रोबोट तयार करण्यासाठी Conditions महत्त्वाच्या आहेत.",
+    "If-else Statements की मदद से प्रोग्राम शर्तों के आधार पर निर्णय ले सकता है। यदि कोई शर्त सही होती है तो एक कोड चलता है, अन्यथा else वाला कोड चल सकता है। उदाहरण के लिए, Obstacle Avoiding Robot जाँच सकता है कि सामने कोई वस्तु सुरक्षित दूरी से ज्यादा पास तो नहीं है। इसके अनुसार रोबोट रुक सकता है, मुड़ सकता है या आगे बढ़ सकता है। स्मार्ट रोबोट बनाने के लिए Conditions जरूरी हैं।"
+   ]
+  },
+  {
+   name:["Loops","लूप्स","लूप्स"],
+   info:[
+    "Loops are used to repeat instructions without writing the same code many times. Arduino supports for, while and do-while loops. A for loop is useful when you know how many times an action should repeat. A while loop continues as long as its condition is true. Loops are useful for blinking LEDs, reading sensors repeatedly and controlling robot movement.",
+    "Loops वापरून तोच कोड अनेक वेळा लिहिण्याऐवजी सूचना पुन्हा पुन्हा चालवता येतात. Arduino मध्ये for, while आणि do-while असे Loops वापरता येतात. एखादी कृती किती वेळा करायची आहे हे माहीत असल्यास for loop उपयोगी ठरतो. while loop त्याची अट खरी असेपर्यंत चालतो. LED Blink करणे, सेन्सरचे Reading वारंवार घेणे आणि रोबोटची हालचाल नियंत्रित करणे यासाठी Loops उपयोगी आहेत.",
+    "Loops का उपयोग एक ही निर्देश को बार-बार चलाने के लिए किया जाता है, ताकि एक ही कोड कई बार लिखना न पड़े। Arduino में for, while और do-while Loops होते हैं। जब पता हो कि किसी काम को कितनी बार दोहराना है, तब for loop उपयोगी होता है। while loop तब तक चलता है जब तक उसकी शर्त सही रहती है। LED Blink, सेंसर Reading और रोबोट की गति नियंत्रित करने में Loops उपयोगी होते हैं।"
+   ]
+  },
+  {
+   name:["Functions","फंक्शन्स","फंक्शन्स"],
+   info:[
+    "Functions are reusable blocks of code that perform specific tasks. Instead of writing the same instructions repeatedly, you can create a function and call it whenever needed. For example, a robot can have separate functions for moving forward, turning left, reading an ultrasonic sensor and stopping motors. Functions make large projects organized, easier to test and easier to maintain.",
+    "Functions म्हणजे एखादे विशिष्ट काम करणारे आणि पुन्हा वापरता येणारे Code Blocks आहेत. तोच कोड वारंवार लिहिण्याऐवजी एक Function तयार करून गरजेनुसार त्याला Call करता येते. उदाहरणार्थ, रोबोटमध्ये पुढे जाणे, डावीकडे वळणे, Ultrasonic Sensor चे Reading घेणे आणि मोटर थांबवणे यासाठी वेगवेगळी Functions तयार करता येतात. त्यामुळे मोठे प्रोजेक्ट व्यवस्थित ठेवणे आणि तपासणे सोपे होते.",
+    "Functions ऐसे Code Blocks होते हैं जो किसी विशेष काम को करते हैं और दोबारा उपयोग किए जा सकते हैं। एक ही कोड बार-बार लिखने के बजाय Function बनाकर जरूरत के समय उसे Call किया जा सकता है। उदाहरण के लिए, रोबोट में आगे बढ़ने, बाएँ मुड़ने, Ultrasonic Sensor की Reading लेने और मोटर रोकने के लिए अलग-अलग Functions बनाए जा सकते हैं। इससे बड़े प्रोजेक्ट व्यवस्थित होते हैं।"
+   ]
+  },
+  {
+   name:["Digital Input and Output","Digital Input आणि Output","Digital Input और Output"],
+   info:[
+    "Digital input reads two main logic states: HIGH and LOW. A push button or digital sensor can provide an input to a microcontroller. Digital output allows a board to control devices such as LEDs and suitable driver circuits. Arduino functions such as pinMode(), digitalRead() and digitalWrite() are commonly used for these tasks. These concepts are the foundation of basic electronic control.",
+    "Digital Input मध्ये HIGH आणि LOW अशा दोन मुख्य Logic States वाचल्या जातात. Push Button किंवा Digital Sensor कडून Microcontroller ला Input मिळू शकतो. Digital Output वापरून Arduino LED किंवा योग्य Driver Circuit सारखी उपकरणे नियंत्रित करू शकतो. यासाठी pinMode(), digitalRead() आणि digitalWrite() ही Arduino Functions वापरली जातात. इलेक्ट्रॉनिक उपकरणे नियंत्रित करण्यासाठी ही मूलभूत माहिती महत्त्वाची आहे.",
+    "Digital Input में HIGH और LOW नाम की दो मुख्य Logic States पढ़ी जाती हैं। Push Button या Digital Sensor से Microcontroller को Input मिल सकता है। Digital Output की मदद से Arduino LED या उपयुक्त Driver Circuit जैसे उपकरणों को नियंत्रित कर सकता है। इसके लिए pinMode(), digitalRead() और digitalWrite() Functions उपयोग किए जाते हैं।"
+   ]
+  },
+  {
+   name:["PWM","PWM","PWM"],
+   info:[
+    "PWM stands for Pulse Width Modulation. It controls the average power delivered by switching a digital signal on and off rapidly. On compatible Arduino pins, analogWrite() can generate a PWM output. This technique is commonly used to control LED brightness and motor speed through a suitable motor driver. PWM is not the same as a true analog voltage output.",
+    "PWM चे पूर्ण नाव Pulse Width Modulation आहे. Digital Signal वेगाने ON आणि OFF करून दिली जाणारी सरासरी पॉवर नियंत्रित करण्याची ही पद्धत आहे. Arduino वरील PWM समर्थित Pins वर analogWrite() वापरून PWM Output तयार करता येतो. LED ची Brightness आणि योग्य Motor Driver वापरून मोटरचा वेग नियंत्रित करण्यासाठी PWM वापरतात. PWM म्हणजे खरे Analog Voltage Output नाही.",
+    "PWM का पूरा नाम Pulse Width Modulation है। इसमें Digital Signal को तेजी से ON और OFF करके मिलने वाली औसत Power नियंत्रित की जाती है। Arduino के PWM समर्थित Pins पर analogWrite() से PWM Output बनाया जा सकता है। LED की Brightness और उपयुक्त Motor Driver की मदद से मोटर की गति नियंत्रित करने के लिए PWM उपयोगी है।"
+   ]
+  },
+  {
+   name:["Serial Monitor","सिरियल मॉनिटर","सीरियल मॉनिटर"],
+   info:[
+    "The Serial Monitor is a tool inside Arduino IDE that displays text and data sent by a board over serial communication. It is useful for checking sensor readings, displaying messages and finding programming errors. The Serial.begin() function starts serial communication, while Serial.print() and Serial.println() send information to the monitor. Always select a matching baud rate to read the output correctly.",
+    "Serial Monitor हे Arduino IDE मधील एक साधन आहे. बोर्डकडून Serial Communication द्वारे पाठवलेला मजकूर आणि डेटा येथे दिसतो. सेन्सरचे Reading तपासणे, Messages दाखवणे आणि कोडमधील चुका शोधणे यासाठी याचा उपयोग होतो. Serial.begin() वापरून Serial Communication सुरू करतात. Serial.print() आणि Serial.println() वापरून माहिती दाखवता येते. योग्य Baud Rate निवडणे आवश्यक आहे.",
+    "Serial Monitor Arduino IDE का एक टूल है। इसमें बोर्ड द्वारा Serial Communication से भेजा गया Text और Data दिखाई देता है। सेंसर की Reading जाँचने, Messages देखने और प्रोग्राम की गलतियाँ खोजने के लिए इसका उपयोग होता है। Serial.begin() से Serial Communication शुरू होता है। Serial.print() और Serial.println() से जानकारी दिखाई जाती है। सही Baud Rate चुनना जरूरी है।"
+   ]
+  },
+  {
+   name:["ESP32 Programming","ESP32 प्रोग्रामिंग","ESP32 प्रोग्रामिंग"],
+   info:[
+    "ESP32 is a powerful microcontroller family with built-in Wi-Fi and Bluetooth on many models. It can be programmed using Arduino IDE and other supported development tools. ESP32 projects can read sensors, control motors through suitable drivers, host web pages and exchange information wirelessly. Its GPIO pins use 3.3V logic, so 5V signals must not be connected directly to its input pins. Always check the exact board specifications.",
+    "ESP32 हा शक्तिशाली Microcontroller आहे. अनेक ESP32 मॉडेलमध्ये Wi-Fi आणि Bluetooth सुविधा अंगभूत असतात. Arduino IDE आणि इतर समर्थित Development Tools वापरून ESP32 Programming करता येते. ESP32 च्या मदतीने Sensors वाचणे, योग्य Driver वापरून Motors नियंत्रित करणे, Web Pages तयार करणे आणि Wireless पद्धतीने माहिती पाठवणे शक्य आहे. ESP32 चे GPIO Pins 3.3V Logic वापरतात. त्यामुळे 5V Signals थेट Input Pins ला जोडू नयेत. नेहमी आपल्या बोर्डची Specifications तपासा.",
+    "ESP32 एक शक्तिशाली Microcontroller है। कई ESP32 मॉडल में Wi-Fi और Bluetooth पहले से उपलब्ध होते हैं। इसे Arduino IDE और अन्य समर्थित Development Tools से प्रोग्राम किया जा सकता है। ESP32 से Sensors पढ़ना, उपयुक्त Driver से Motors नियंत्रित करना, Web Pages बनाना और Wireless तरीके से डेटा भेजना संभव है। ESP32 के GPIO Pins 3.3V Logic पर काम करते हैं। इसलिए 5V Signals को सीधे Input Pins से नहीं जोड़ना चाहिए।"
+   ]
+  }
+ ]
+},
+
+mechanisms: {
+ title:{
+  en:"🔧 Mechanisms",
+  mr:"🔧 यांत्रिक प्रणाली",
+  hi:"🔧 यांत्रिक प्रणाली"
+ },
+ description:{
+  en:"Learn how mechanical systems, motors, gears and actuators help robots move and perform tasks.",
+  mr:"Mechanical Systems, Motors, Gears आणि Actuators यांच्या मदतीने रोबोट कसे हलतात आणि कामे कशी करतात ते शिका.",
+  hi:"Mechanical Systems, Motors, Gears और Actuators की मदद से रोबोट कैसे चलते हैं और काम करते हैं, यह सीखें।"
+ },
+ topics:[
+  {
+   name:["DC Motors","DC मोटर्स","DC मोटर"],
+   info:[
+    "DC motors convert electrical energy into rotational movement. They are commonly used in robot cars, fans and small mechanical systems. Their speed and direction can be controlled using a suitable motor driver. The motor should receive power from a suitable supply rather than directly from a microcontroller GPIO pin.",
+    "DC Motors विद्युत ऊर्जेचे फिरण्याच्या हालचालीत रूपांतर करतात. Robot Cars, Fans आणि छोट्या Mechanical Systems मध्ये त्यांचा वापर होतो. योग्य Motor Driver वापरून त्यांचा वेग आणि दिशा नियंत्रित करता येते. मोटरला Microcontroller GPIO Pin वरून थेट Power देऊ नये; योग्य Power Supply वापरावी.",
+    "DC Motors विद्युत ऊर्जा को घूर्णन गति में बदलती हैं। इनका उपयोग Robot Cars, Fans और छोटे Mechanical Systems में होता है। उपयुक्त Motor Driver से इनकी गति और दिशा नियंत्रित की जा सकती है। मोटर को सीधे Microcontroller GPIO Pin से Power नहीं देनी चाहिए।"
+   ]
+  },
+  {
+   name:["Servo Motors","सर्वो मोटर्स","सर्वो मोटर"],
+   info:[
+    "A servo motor is designed to move to a controlled position, usually specified as an angle. It contains a motor and control electronics. Servos are used in robot arms, steering mechanisms and sensor mounts. The servo's power requirements should be checked, and a suitable external supply may be needed for larger servos.",
+    "Servo Motor ठराविक Position किंवा Angle पर्यंत फिरण्यासाठी तयार केलेली मोटर आहे. यामध्ये Motor आणि Control Electronics असतात. Robot Arms, Steering Mechanisms आणि Sensor Mounts मध्ये Servo वापरतात. Servo ची Power Requirement तपासावी आणि मोठ्या Servo साठी योग्य External Supply वापरावी.",
+    "Servo Motor को नियंत्रित Position या Angle तक ले जाने के लिए बनाई जाती है। इसमें Motor और Control Electronics होते हैं। इसका उपयोग Robot Arms, Steering Mechanisms और Sensor Mounts में होता है। Servo की Power Requirement जाँचें और बड़े Servo के लिए उपयुक्त External Supply का उपयोग करें।"
+   ]
+  },
+  {
+   name:["Stepper Motors","स्टेपर मोटर्स","स्टेपर मोटर"],
+   info:[
+    "Stepper motors rotate in small controlled steps rather than simply spinning continuously. They are useful when a project needs repeatable position control. They are used in CNC machines, 3D printers and precision mechanisms. A suitable stepper driver is required, and the motor current must remain within the driver's rating.",
+    "Stepper Motors सतत फिरण्याऐवजी ठराविक छोट्या पायऱ्यांमध्ये फिरतात. एखाद्या प्रोजेक्टमध्ये अचूक Position Control आवश्यक असल्यास त्या उपयोगी असतात. CNC Machines, 3D Printers आणि Precision Mechanisms मध्ये त्यांचा वापर होतो. योग्य Stepper Driver वापरणे आणि Motor Current त्याच्या मर्यादेत ठेवणे आवश्यक आहे.",
+    "Stepper Motors लगातार घूमने के बजाय छोटे नियंत्रित चरणों में घूमती हैं। जहाँ सटीक Position Control चाहिए वहाँ ये उपयोगी होती हैं। इनका उपयोग CNC Machines, 3D Printers और Precision Mechanisms में होता है। उपयुक्त Stepper Driver जरूरी है और Motor Current उसकी सीमा के अंदर होना चाहिए।"
+   ]
+  },
+  {
+   name:["Gears","गिअर्स","गियर"],
+   info:[
+    "Gears are mechanical parts with teeth that transfer rotational motion between shafts. Different gear sizes can change speed, torque and direction of rotation. Gears are used in robot vehicles, mechanical clocks and machines. Gear selection affects how quickly a robot moves and how much turning force it can produce.",
+    "Gears म्हणजे दात असलेले Mechanical Parts जे एका Shaft मधील फिरण्याची हालचाल दुसऱ्या Shaft पर्यंत पोहोचवतात. वेगवेगळ्या आकारांच्या Gears मुळे Speed, Torque आणि फिरण्याची दिशा बदलता येते. Robot Vehicles, Mechanical Clocks आणि Machines मध्ये Gears वापरले जातात. योग्य Gear निवडल्यामुळे रोबोटचा वेग आणि शक्ती नियंत्रित करता येते.",
+    "Gears दाँत वाले Mechanical Parts होते हैं जो एक Shaft की घूर्णन गति दूसरे Shaft तक पहुँचाते हैं। अलग-अलग आकार के Gears से Speed, Torque और घूमने की दिशा बदली जा सकती है। इनका उपयोग Robot Vehicles, Mechanical Clocks और Machines में होता है।"
+   ]
+  },
+  {
+   name:["Motor Drivers","मोटर ड्रायव्हर्स","मोटर ड्राइवर"],
+   info:[
+    "A motor driver is an electronic circuit or module that allows a microcontroller to control a motor. It handles the electrical power required by the motor while accepting low-power control signals. Examples include H-bridge motor drivers. The driver's voltage and current ratings must match the motor and power supply.",
+    "Motor Driver हे Electronic Circuit किंवा Module आहे जे Microcontroller च्या मदतीने मोटर नियंत्रित करू देते. मोटरला लागणारी Power Driver हाताळतो आणि Microcontroller कडून Control Signals घेतो. H-Bridge Motor Driver हे एक उदाहरण आहे. Driver चे Voltage आणि Current Ratings मोटर व Power Supply शी जुळणे आवश्यक आहे.",
+    "Motor Driver एक Electronic Circuit या Module है जो Microcontroller की मदद से मोटर नियंत्रित करता है। यह मोटर की Power संभालता है और Microcontroller से Control Signals लेता है। H-Bridge Motor Driver इसका एक उदाहरण है। Driver की Voltage और Current Ratings मोटर तथा Power Supply से मेल खानी चाहिए।"
+   ]
+  },
+  {
+   name:["Wheels and Chassis","चाके आणि चेसिस","पहिए और चेसिस"],
+   info:[
+    "Wheels and chassis form the basic physical structure of many mobile robots. The chassis supports the motors, electronics and battery, while wheels transfer motor movement to the ground. Wheel size, spacing and chassis weight affect stability and movement. A well-designed chassis makes a robot easier to assemble and maintain.",
+    "Wheels आणि Chassis मिळून अनेक Mobile Robots ची मूलभूत रचना तयार होते. Chassis वर Motors, Electronics आणि Battery बसवले जातात, तर Wheels मोटरची हालचाल जमिनीपर्यंत पोहोचवतात. Wheel Size, अंतर आणि Chassis चे वजन यांचा Stability आणि हालचालीवर परिणाम होतो. योग्य Chassis मुळे रोबोट तयार करणे आणि दुरुस्त करणे सोपे होते.",
+    "Wheels और Chassis कई Mobile Robots की मूल संरचना बनाते हैं। Chassis पर Motors, Electronics और Battery लगाए जाते हैं, जबकि Wheels मोटर की गति को जमीन तक पहुँचाते हैं। Wheel Size, दूरी और Chassis का वजन Stability और गति को प्रभावित करते हैं।"
+   ]
+  },
+  {
+   name:["Robot Arms","रोबोट आर्म","रोबोट आर्म"],
+   info:[
+    "A robot arm is a mechanical structure with joints that can move to perform tasks. Different joints may use servo motors, stepper motors or other actuators. Robot arms are used in education, manufacturing and research. Their movement depends on the number of joints, mechanical design and control system.",
+    "Robot Arm ही सांधे असलेली Mechanical Structure आहे जी वेगवेगळी कामे करण्यासाठी हलू शकते. त्यातील सांधे Servo Motors, Stepper Motors किंवा इतर Actuators वापरून हलवता येतात. शिक्षण, उत्पादन आणि संशोधन क्षेत्रात Robot Arms वापरतात. त्यांची हालचाल सांध्यांची संख्या, Mechanical Design आणि Control System वर अवलंबून असते.",
+    "Robot Arm एक ऐसी Mechanical Structure है जिसमें Joints होते हैं और यह अलग-अलग काम कर सकती है। इसके Joints में Servo Motors, Stepper Motors या अन्य Actuators इस्तेमाल हो सकते हैं। इनका उपयोग शिक्षा, उत्पादन और अनुसंधान में होता है।"
+   ]
+  },
+  {
+   name:["Actuators","अॅक्च्युएटर्स","एक्चुएटर"],
+   info:[
+    "An actuator is a device that converts energy into physical movement. Electric motors are common actuators in robotics. Other types can use pneumatic or hydraulic power. Actuators help robots move wheels, rotate joints, open grippers and perform mechanical tasks. The actuator must be selected according to the required force, speed and movement.",
+    "Actuator म्हणजे ऊर्जा वापरून प्रत्यक्ष हालचाल निर्माण करणारे उपकरण. Robotics मध्ये Electric Motors हे सामान्य Actuators आहेत. काही Actuators Pneumatic किंवा Hydraulic Power वापरतात. रोबोटची चाके फिरवणे, सांधे हलवणे आणि Gripper उघडणे यांसारख्या कामांसाठी Actuators वापरले जातात. आवश्यक Force, Speed आणि Movement नुसार Actuator निवडला जातो.",
+    "Actuator एक ऐसा उपकरण है जो ऊर्जा को वास्तविक गति में बदलता है। Robotics में Electric Motors सामान्य Actuators हैं। कुछ Actuators Pneumatic या Hydraulic Power का उपयोग करते हैं। रोबोट के पहिए चलाने, Joints घुमाने और Gripper खोलने जैसे कामों में इनका उपयोग होता है।"
+   ]
+  }
+ ]
+},
+
+communication: {
+ title:{
+  en:"📡 Communication",
+  mr:"📡 कम्युनिकेशन",
+  hi:"📡 कम्युनिकेशन"
+ },
+ description:{
+  en:"Learn how microcontrollers communicate with phones, computers, networks and other electronic devices.",
+  mr:"Microcontrollers मोबाईल, Computer, Network आणि इतर इलेक्ट्रॉनिक उपकरणांशी कसे संवाद साधतात ते शिका.",
+  hi:"Microcontrollers मोबाइल, Computer, Network और अन्य इलेक्ट्रॉनिक उपकरणों से कैसे संवाद करते हैं, यह सीखें।"
+ },
+ topics:[
+  {
+   name:["Bluetooth","ब्लूटूथ","ब्लूटूथ"],
+   info:[
+    "Bluetooth is a short-range wireless communication technology used to exchange information between supported devices. It is used in wireless headphones, controllers and some robotics projects. Modules such as HC-05 can provide serial communication between an Arduino and another device. Always check voltage compatibility and module specifications before connecting.",
+    "Bluetooth हे कमी अंतरावर उपकरणांमध्ये माहिती पाठवण्यासाठी वापरले जाणारे Wireless Communication तंत्रज्ञान आहे. Wireless Headphones, Controllers आणि Robotics Projects मध्ये त्याचा वापर होतो. HC-05 सारख्या Module च्या मदतीने Arduino आणि दुसरे उपकरण यांच्यात Serial Communication करता येते. जोडणी करण्यापूर्वी Voltage Compatibility आणि Module Specifications तपासणे आवश्यक आहे.",
+    "Bluetooth कम दूरी पर उपकरणों के बीच जानकारी भेजने की Wireless Communication Technology है। इसका उपयोग Wireless Headphones, Controllers और Robotics Projects में होता है। HC-05 जैसे Module से Arduino और दूसरे उपकरण के बीच Serial Communication किया जा सकता है। जोड़ने से पहले Voltage Compatibility और Module Specifications जाँचें।"
+   ]
+  },
+  {
+   name:["Wi-Fi","वाय-फाय","वाई-फाई"],
+   info:[
+    "Wi-Fi allows devices to communicate over a wireless network. Boards such as ESP32 and ESP8266 can connect to Wi-Fi networks and exchange information with computers or phones. A microcontroller can host a simple web page to display sensor values or provide control buttons. Network security and correct credentials are important.",
+    "Wi-Fi मुळे उपकरणांना Wireless Network द्वारे संवाद साधता येतो. ESP32 आणि ESP8266 सारखे Boards Wi-Fi Network शी जोडून Computer किंवा Mobile सोबत माहितीची देवाणघेवाण करू शकतात. Microcontroller वर साधे Web Page तयार करून Sensor Values दाखवता येतात किंवा Control Buttons देता येतात. Network Security आणि योग्य Credentials महत्त्वाचे आहेत.",
+    "Wi-Fi उपकरणों को Wireless Network के माध्यम से संवाद करने देता है। ESP32 और ESP8266 जैसे Boards Wi-Fi से जुड़कर Computer या Mobile के साथ जानकारी साझा कर सकते हैं। Microcontroller पर एक सरल Web Page बनाकर Sensor Values दिखाई जा सकती हैं या Control Buttons दिए जा सकते हैं। Network Security जरूरी है।"
+   ]
+  },
+  {
+   name:["GPS","GPS","GPS"],
+   info:[
+    "GPS stands for Global Positioning System. It uses signals from satellites to help a receiver estimate its geographical location. GPS modules can send location data such as latitude, longitude and time to a microcontroller. In robotics, GPS can support outdoor location experiments, but it is not a substitute for obstacle detection or safe navigation systems.",
+    "GPS चे पूर्ण नाव Global Positioning System आहे. Satellite कडून मिळणाऱ्या Signals च्या मदतीने GPS Receiver आपले भौगोलिक स्थान शोधतो. GPS Module Latitude, Longitude आणि Time यांसारखी माहिती Microcontroller ला पाठवू शकतो. Robotics मध्ये Outdoor Location Experiments साठी GPS उपयोगी आहे; मात्र तो Obstacle Detection किंवा सुरक्षित Navigation System चा पर्याय नाही.",
+    "GPS का पूरा नाम Global Positioning System है। यह Satellite Signals की मदद से Receiver का भौगोलिक स्थान पता लगाने में मदद करता है। GPS Module Latitude, Longitude और Time जैसी जानकारी Microcontroller को भेज सकता है। Robotics में GPS Outdoor Location Experiments में उपयोगी है, लेकिन यह Obstacle Detection का विकल्प नहीं है।"
+   ]
+  },
+  {
+   name:["IoT","इंटरनेट ऑफ थिंग्स","इंटरनेट ऑफ थिंग्स"],
+   info:[
+    "IoT stands for Internet of Things. It describes physical devices that collect and exchange information over networks. Sensors, microcontrollers and software can work together to create an IoT system. Examples include room monitoring, plant monitoring and energy usage dashboards. IoT projects should protect passwords and avoid sharing private network information.",
+    "IoT चे पूर्ण नाव Internet of Things आहे. Network द्वारे माहिती गोळा करणारी आणि देवाणघेवाण करणारी भौतिक उपकरणे यामध्ये येतात. Sensors, Microcontrollers आणि Software एकत्र वापरून IoT System तयार करता येते. Room Monitoring, Plant Monitoring आणि Energy Usage Dashboard ही त्याची उदाहरणे आहेत. IoT Projects मध्ये Password आणि Network Information सुरक्षित ठेवणे महत्त्वाचे आहे.",
+    "IoT का पूरा नाम Internet of Things है। इसमें ऐसे Physical Devices शामिल होते हैं जो Network के माध्यम से जानकारी इकट्ठा करते और साझा करते हैं। Sensors, Microcontrollers और Software मिलकर IoT System बनाते हैं। Room Monitoring, Plant Monitoring और Energy Dashboard इसके उदाहरण हैं। Password और Network Information सुरक्षित रखना जरूरी है।"
+   ]
+  },
+  {
+   name:["ESP-NOW","ESP-NOW","ESP-NOW"],
+   info:[
+    "ESP-NOW is a wireless communication feature available on supported ESP devices. It allows compatible ESP boards to exchange small data messages without using a conventional Wi-Fi router connection. It can be useful for simple sensor networks and remote-control experiments. Device compatibility and channel settings should be checked.",
+    "ESP-NOW हे समर्थित ESP Devices मध्ये उपलब्ध असलेले Wireless Communication Feature आहे. यामुळे Compatible ESP Boards सामान्य Wi-Fi Router Connection शिवाय छोटे Data Messages पाठवू शकतात. साधे Sensor Networks आणि Remote-Control Experiments मध्ये ते उपयोगी ठरू शकते. Device Compatibility आणि Channel Settings तपासणे आवश्यक आहे.",
+    "ESP-NOW समर्थित ESP Devices में उपलब्ध Wireless Communication Feature है। इससे Compatible ESP Boards सामान्य Wi-Fi Router Connection के बिना छोटे Data Messages भेज सकते हैं। यह सरल Sensor Networks और Remote-Control Experiments में उपयोगी हो सकता है। Device Compatibility और Channel Settings जाँचें।"
+   ]
+  },
+  {
+   name:["Web Server","वेब सर्व्हर","वेब सर्वर"],
+   info:[
+    "A web server provides web pages or data to a browser. An ESP32 can host a small local web server that displays sensor readings and simple control buttons. A phone or computer connected to the same network can open the page. This is a useful way to learn basic IoT interfaces and network communication.",
+    "Web Server Browser ला Web Pages किंवा Data उपलब्ध करून देतो. ESP32 वर छोटा Local Web Server तयार करून Sensor Readings आणि Control Buttons दाखवता येतात. त्याच Network शी जोडलेल्या Mobile किंवा Computer वरून हे Page उघडता येते. IoT Interface आणि Network Communication शिकण्यासाठी हा चांगला प्रयोग आहे.",
+    "Web Server Browser को Web Pages या Data उपलब्ध कराता है। ESP32 पर छोटा Local Web Server बनाकर Sensor Readings और Control Buttons दिखाए जा सकते हैं। उसी Network से जुड़े Mobile या Computer पर यह Page खोला जा सकता है। IoT Interface सीखने के लिए यह उपयोगी प्रयोग है।"
+   ]
+  },
+  {
+   name:["MQTT","MQTT","MQTT"],
+   info:[
+    "MQTT is a lightweight messaging protocol commonly used in IoT systems. It uses a publish-and-subscribe model: one device publishes information to a topic, and other devices subscribe to that topic. It is useful for sending sensor readings and device status messages. A broker manages the message exchange between clients.",
+    "MQTT हा IoT Systems मध्ये वापरला जाणारा हलका Messaging Protocol आहे. यात Publish आणि Subscribe पद्धत वापरली जाते. एक Device एखाद्या Topic वर माहिती Publish करते आणि इतर Devices त्या Topic ला Subscribe करून माहिती मिळवतात. Sensor Readings आणि Device Status पाठवण्यासाठी MQTT उपयोगी आहे. Broker हा Devices मधील Message Exchange हाताळतो.",
+    "MQTT IoT Systems में उपयोग होने वाला एक हल्का Messaging Protocol है। इसमें Publish और Subscribe Model होता है। एक Device किसी Topic पर जानकारी Publish करता है और दूसरे Devices उस Topic को Subscribe करके जानकारी प्राप्त करते हैं। Sensor Readings और Device Status भेजने के लिए MQTT उपयोगी है।"
+   ]
+  },
+  {
+   name:["Serial Communication","सिरियल कम्युनिकेशन","सीरियल कम्युनिकेशन"],
+   info:[
+    "Serial communication transfers data in a sequence between electronic devices. UART is a common serial communication method used by Arduino and many other boards. It generally uses TX and RX connections along with a common ground. Baud rate settings must match on both devices for reliable communication.",
+    "Serial Communication मध्ये दोन इलेक्ट्रॉनिक उपकरणांमध्ये डेटा क्रमाने पाठवला जातो. UART ही Arduino आणि इतर अनेक Boards मध्ये वापरली जाणारी सामान्य पद्धत आहे. यामध्ये साधारणपणे TX आणि RX Connections सोबत Common Ground वापरतात. योग्य Communication साठी दोन्ही उपकरणांचा Baud Rate समान असणे आवश्यक आहे.",
+    "Serial Communication में दो इलेक्ट्रॉनिक उपकरणों के बीच डेटा क्रम से भेजा जाता है। UART Arduino और कई अन्य Boards में उपयोग होने वाली सामान्य विधि है। इसमें सामान्यतः TX और RX Connections के साथ Common Ground का उपयोग होता है। सही Communication के लिए दोनों उपकरणों का Baud Rate समान होना चाहिए।"
+   ]
+  }
+ ]
+}
+
+};
+
+let currentLearningLanguage = "en";
+
+function changeSiteLanguage(lang) {
+  currentLearningLanguage = lang;
+
+  const details = document.getElementById("learningDetails");
+
+  if (details && details.dataset.lesson) {
+    openLearning(details.dataset.lesson);
+  }
+}
+
+function openLearning(category) {
+  const data = learningData[category];
+  const lang = currentLearningLanguage;
+  const container = document.getElementById("learningDetails");
+
+  if (!data || !container) return;
+
+  const closeText = {
+    en:"✕ Close",
+    mr:"✕ बंद करा",
+    hi:"✕ बंद करें"
+  };
+
+  const headingText = {
+    en:"Topics to Learn",
+    mr:"शिकण्याचे विषय",
+    hi:"सीखने के विषय"
+  };
+
+  let html = `
+    <div class="lesson-box">
+      <button class="lesson-back" onclick="closeLearning()">
+        ${closeText[lang]}
+      </button>
+
+      <h2>${data.title[lang]}</h2>
+      <p class="lesson-description">${data.description[lang]}</p>
+
+      <h3>${headingText[lang]}</h3>
+  `;
+
+  data.topics.forEach((topic,index) => {
+    html += `
+      <article class="lesson-topic">
+        <h3>${index + 1}. ${topic.name[lang === "en" ? 0 : lang === "mr" ? 1 : 2]}</h3>
+        <p>${topic.info[lang === "en" ? 0 : lang === "mr" ? 1 : 2]}</p>
+      </article>
+    `;
+  });
+
+  html += `</div>`;
+
+  container.innerHTML = html;
+  container.dataset.lesson = category;
+
+  container.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
+function closeLearning() {
+  const container = document.getElementById("learningDetails");
+
+  container.innerHTML = "";
+  delete container.dataset.lesson;
+}
+</script>
+
 </body>
 </html>
